@@ -1,0 +1,33 @@
+﻿@model IEnumerable<DasboardCafeteria.Models.RecargaModel>
+@{
+    ViewBag.Title = "Historial de Recargas";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container mt-5">
+    <h3 class="text-warning mb-4 text-center">💳 Historial de Recargas</h3>
+    <table class="table table-striped table-bordered shadow-sm text-center">
+        <thead class="table-dark">
+            <tr>
+                <th>ID</th>
+                <th>Usuario</th>
+                <th>Monto (MXN)</th>
+                <th>Método</th>
+                <th>Fecha</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var r in Model)
+            {
+                <tr>
+                    <td>@r.RecargaID</td>
+                    <td>@r.Usuario</td>
+                    <td>$@r.Monto</td>
+                    <td>@r.Metodo</td>
+                    <td>@r.Fecha.ToString("dd/MM/yyyy HH:mm")</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+

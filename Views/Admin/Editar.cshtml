@@ -1,0 +1,37 @@
+﻿@model DasboardCafeteria.Models.ProductoModel
+@{
+    ViewBag.Title = "Editar Producto";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container mt-5">
+    <div class="card shadow-sm border-0">
+        <div class="card-body">
+            <h3 class="mb-4 text-center text-warning">Editar Producto</h3>
+
+            <form method="post" action="/Admin/Editar">
+                <input type="hidden" name="ProductoID" value="@Model.ProductoID" />
+
+                <div class="mb-3">
+                    <label class="form-label">Nombre</label>
+                    <input type="text" class="form-control" name="Nombre" value="@Model.Nombre" required />
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Precio (MXN)</label>
+                    <input type="number" class="form-control" name="Precio" step="0.01" min="0" value="@Model.Precio" required />
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Stock</label>
+                    <input type="number" class="form-control" name="Stock" min="0" value="@Model.Stock" required />
+                </div>
+
+                <div class="d-grid">
+                    <button type="submit" class="btn btn-warning btn-lg">Guardar cambios</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+

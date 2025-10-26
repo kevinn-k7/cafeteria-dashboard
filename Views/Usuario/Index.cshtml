@@ -1,0 +1,86 @@
+﻿
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+@model DasboardCafeteria.Models.UsuarioModel
+
+<div class="container mt-5">
+    <h2 class="text-center text-primary mb-4">👋 Bienvenido, @Model.Nombre</h2>
+
+    <div class="row g-4">
+        <div class="col-md-6">
+            <div class="card bg-dark text-white shadow-sm text-center">
+                <div class="card-body">
+                    <h5>💰 Saldo actual</h5>
+                    <h2>$@Model.Saldo MXN</h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="card bg-dark text-white shadow-sm text-center">
+                <div class="card-body">
+                    <h5>Matricula: </h5>
+                    <h2>@Model.Matricula</h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-md-3">
+                <a href="/Usuario/Historial" class="text-decoration-none">
+                    <div class="card bg-info text-white shadow-sm text-center card-hover">
+                        <div class="card-body">
+                            <h5>🧾 Historial de compras</h5>
+                            <p>Consulta tus movimientos</p>
+                        </div>
+                    </div>
+                </a>
+            </div>
+
+            <div class="col-md-3">
+                <a href="/Usuario/Recargar" class="text-decoration-none">
+                    <div class="card bg-warning text-dark shadow-sm text-center card-hover">
+                        <div class="card-body">
+                            <h5>🔄 Recargar saldo</h5>
+                            <p>Añade crédito a tu cuenta</p>
+                        </div>
+                    </div>
+                </a>
+            </div>
+
+            <div class="col-md-3">
+                <a href="/Usuario/Recargas" class="text-decoration-none">
+                    <div class="card bg-success text-white shadow-sm text-center card-hover">
+                        <div class="card-body">
+                            <h5>🧾 Historial de recargas</h5>
+                            <p>Consulta tus recargas</p>
+                        </div>
+                    </div>
+                </a>
+            </div>
+
+            <div class="col-md-3">
+                <a href="/Usuario/Menu" class="text-decoration-none">
+                    <div class="card bg-warning-subtle text-dark shadow-sm text-center card-hover">
+                        <div class="card-body">
+                            <h5>📋Menu de la escuela</h5>
+                            <p>Ver Menu</p>
+                        </div>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </div>
+
+
+
+    <style>
+        .card-hover:hover {
+            transform: translateY(-5px);
+            transition: 0.2s ease;
+            box-shadow: 0 6px 12px rgba(0,0,0,0.2);
+        }
+    </style>

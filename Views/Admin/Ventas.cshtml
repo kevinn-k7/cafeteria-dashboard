@@ -1,0 +1,35 @@
+﻿@model IEnumerable<DasboardCafeteria.Models.VentaModel>
+@{
+    ViewBag.Title = "Historial de Ventas";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container mt-5">
+    <h3 class="text-primary mb-4 text-center">💰 Historial de Ventas</h3>
+    <table class="table table-striped table-bordered shadow-sm text-center">
+        <thead class="table-dark">
+            <tr>
+                <th>ID</th>
+                <th>Usuario</th>
+                <th>Producto</th>
+                <th>Cantidad</th>
+                <th>Total (MXN)</th>
+                <th>Fecha</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var v in Model)
+            {
+                <tr>
+                    <td>@v.VentaID</td>
+                    <td>@v.Usuario</td>
+                    <td>@v.Producto</td>
+                    <td>@v.Cantidad</td>
+                    <td>$@v.Total</td>
+                    <td>@v.Fecha.ToString("dd/MM/yyyy HH:mm")</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+

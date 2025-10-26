@@ -1,0 +1,44 @@
+﻿@model DasboardCafeteria.Models.ProductoModel
+@{
+    ViewBag.Title = "Agregar Producto";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container mt-5">
+    <div class="card shadow-sm border-0">
+        <div class="card-body">
+            <h3 class="mb-4 text-primary text-center">➕ Agregar Nuevo Producto</h3>
+
+            <form method="post" action="/Admin/AgregarProducto">
+                <div class="mb-3">
+                    <label for="Nombre" class="form-label">Nombre del producto</label>
+                    <input type="text" class="form-control" id="Nombre" name="Nombre" required>
+                </div>
+               
+                <div class="mb-3">
+                    <label for="Categoria" class="form-label">Categoria del producto</label>
+                    <input type="text" class="form-control" id="Categoria" name="Categoria" step="0.01" min="0" required>
+                </div>
+
+
+                <div class="mb-3">
+                    <label for="Precio" class="form-label">Precio (MXN)</label>
+                    <input type="number" class="form-control" id="Precio" name="Precio" step="0.01" min="0" required>
+                </div>
+
+                <div class="mb-3">
+                    <label for="Stock" class="form-label">Stock disponible</label>
+                    <input type="number" class="form-control" id="Stock" name="Stock" min="0" required>
+                </div>
+
+                <div class="d-grid">
+                    <button type="submit" class="btn btn-success btn-lg">Guardar producto</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<div class="d-grid gap-2 d-sm-flex justify-content-sm-center">
+    <a href="/Admin/Productos" class="btn btn-success btn-lg px-4 gap-3">Regresar</a>
+</div>

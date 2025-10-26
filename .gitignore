@@ -1,0 +1,21 @@
+# Visual Studio
+.vs/
+bin/
+obj/
+packages/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Rider/Resharper
+.idea/
+*.ReSharper
+
+# NuGet
+*.nupkg
+packages/
+# Avoid committing secrets
+appsettings*.json
+appsettings.*.json
+secrets.json

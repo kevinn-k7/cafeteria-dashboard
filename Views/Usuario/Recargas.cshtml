@@ -1,0 +1,32 @@
+﻿@model IEnumerable<DasboardCafeteria.Models.RecargaModel>
+
+<div class="container mt-5">
+    <h3>Historial de Recargas</h3>
+    <table class="table table-striped table-bordered shadow-sm text-center">
+        <thead class="table-dark">
+            <tr>
+                <th>IDRecarga</th>
+                <th>Usuario</th>
+                <th>Monto</th>
+                <th>Fecha</th>
+
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var R in Model)
+            {
+                <tr>
+                    <td>@R.RecargaID</td>
+                    <td>@R.Usuario</td>
+                    <td>$@R.Monto</td>
+                    <td>@R.Fecha.ToShortDateString()</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+    <div class="d-grid gap-2 d-sm-flex justify-content-sm-center">
+        <a href="/Usuario/Index" class="btn btn-success btn-lg px-4 gap-3">Regresar</a>
+    </div>
+
+</div>

@@ -1,0 +1,163 @@
+﻿@model IEnumerable<DasboardCafeteria.Models.VentaModel>
+@{
+    ViewBag.Title = "Reportes";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container mt-5">
+    <h2 class="text-center text-primary fw-bold mb-4">📊 Reporte de Ventas</h2>
+
+    <!-- 🔹 Indicadores de ventas del día -->
+    <div class="row text-center mb-4">
+        <div class="col-md-4">
+            <div class="card bg-success text-white shadow-sm border-0">
+                <div class="card-body">
+                    <h5 class="card-title">💰 Ventas del día</h5>
+                    <h3 class="fw-bold">$850.00 MXN</h3>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card bg-info text-white shadow-sm border-0">
+                <div class="card-body">
+                    <h5 class="card-title">🧾 Recargas realizadas</h5>
+                    <h3 class="fw-bold">28</h3>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <a href="/Admin/Ventas" class="text-decoration-none text-dark d-block">
+                <div class="card bg-warning text-dark shadow-sm border-0">
+                    <div class="card-body">
+                        <h5 class="card-title">📦 Productos vendidos</h5>
+                        <h3 class="fw-bold">4</h3>
+                    </div>
+                </div>
+            </a>
+        </div> 
+    </div> 
+
+    <!-- 🔹 Contenedor de gráficas -->
+    <div class="row">
+        <!-- Gráfica 1 -->
+        <div class="col-md-6">
+            <div class="card shadow-sm border-0">
+                <div class="card-body">
+                    <h5 class="card-title text-center fw-bold mb-3">📈 Productos más vendidos</h5>
+                    <div class="chart-container">
+                        <canvas id="graficoProductos"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Gráfica 2 -->
+        <div class="col-md-6">
+            <div class="card shadow-sm border-0">
+                <div class="card-body">
+                    <h5 class="card-title text-center fw-bold mb-3">🥧 Ingresos por producto</h5>
+                    <div class="chart-container">
+                        <canvas id="graficoIngresos"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="text-center mt-4">
+        <a href="/Admin/GenerarReportePDF" class="btn btn-danger btn-lg shadow-sm">
+            📄 Descargar Reporte en PDF
+        </a>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+    // 🔹 Datos de ejemplo
+    const productos = ["Café Americano", "Torta de Jamón", "Agua 600ml"];
+    const ventas = [25, 15, 30];
+    const ingresos = [625, 525, 360]; // ingresos por producto
+
+    // 📊 Gráfica 1: Productos más vendidos
+    const ctx1 = document.getElementById('graficoProductos');
+    new Chart(ctx1, {
+        type: 'bar',
+        data: {
+            labels: productos,
+            datasets: [{
+                label: 'Cantidad Vendida',
+                data: ventas,
+                backgroundColor: 'rgba(54, 162, 235, 0.7)',
+                borderColor: 'rgba(54, 162, 235, 1)',
+                borderWidth: 1
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: true,
+            plugins: { legend: { display: false } },
+            scales: { y: { beginAtZero: true } }
+        }
+    });
+
+    // 🥧 Gráfica 2: Ingresos por producto
+    const ctx2 = document.getElementById('graficoIngresos');
+    new Chart(ctx2, {
+        type: 'pie',
+        data: {
+            labels: productos,
+            datasets: [{
+                data: ingresos,
+                backgroundColor: ['#36A2EB', '#FF6384', '#FFCE56']
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: true,
+            plugins: {
+                legend: { position: 'bottom' },
+                tooltip: {
+                    callbacks: {
+                        // ✅ Muestra el símbolo $ en el tooltip
+                        label: function (context) {
+                            const value = context.parsed;
+                            return `${context.label}: $${value.toFixed(2)} MXN`;
+                        }
+                    }
+                }
+            }
+        }
+    });
+</script>
+
+<style>
+    .chart-container {
+        position: relative;
+        height: 300px; /* 🔹 Tamaño fijo y equilibrado */
+        width: 100%;
+        margin: 0 auto;
+    }
+
+
+    .card {
+        transition: transform 0.2s ease;
+    }
+
+    .card:hover {
+        transform: translateY(-5px);
+    }
+
+    .card-clickable {
+        cursor: pointer;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+        .card-clickable:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+        }
+</style>
+
+

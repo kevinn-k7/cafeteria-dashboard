@@ -1,0 +1,32 @@
+﻿@model DasboardCafeteria.Models.UsuarioModel
+@{
+    ViewBag.Title = "Recargar saldo";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container mt-5">
+    <div class="card shadow-sm border-0">
+        <div class="card-body">
+            <h3 class="mb-4 text-primary text-center"> Recargar Saldo</h3>
+
+            @if (ViewBag.Mensaje != null)
+            {
+                <div class="alert alert-success">@ViewBag.Mensaje</div>
+            }
+
+            <form method="post" action="/Usuario/Recargar">
+                <div class="mb-3">
+                    <label for="monto" class="form-label">Monto a recargar (MXN):</label>
+                    <input type="number" class="form-control" id="monto" name="monto" min="1" step="0.01" required>
+                </div>
+
+                <div class="d-grid">
+                    <button type="submit" class="btn btn-success btn-lg">Realizar recarga</button>
+                    &nbsp;
+                    <a href="/Usuario/Index" class="btn btn-primary btn-lg px-3 gap-3">Regresar</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+

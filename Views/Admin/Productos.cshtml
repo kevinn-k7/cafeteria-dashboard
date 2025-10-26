@@ -1,0 +1,44 @@
+﻿@model IEnumerable<DasboardCafeteria.Models.ProductoModel>
+@{
+    ViewBag.Title = "Productos";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container mt-5">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h3>Lista de Productos</h3>
+        <a href="/Admin/AgregarProducto" class="btn btn-success">➕ Agregar nuevo producto</a>
+    </div>
+
+    <table class="table table-striped table-bordered shadow-sm">
+        <thead class="table-dark">
+            <tr>
+                <th>ID</th>
+                <th>Nombre</th>
+                <th>Categoria</th>
+                <th>Precio (MXN)</th>
+                <th>Stock</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var p in Model)
+            {
+                <tr>
+                    <td>@p.ProductoID</td>
+                    <td>@p.Nombre</td>
+                    <td>@p.Categoria</td>
+                    <td>$@p.Precio</td>
+                    <td>@p.Stock</td>
+                    <td>
+                        <a href="/Admin/Editar/@p.ProductoID" class="btn btn-warning btn-sm">Editar</a>
+                        <a href="/Admin/Eliminar/@p.ProductoID" class="btn btn-danger btn-sm">Eliminar</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+<div class="d-grid gap-2 d-sm-flex justify-content-sm-center">
+    <a href="/Admin/Index" class="btn btn-success btn-lg px-4 gap-3">Regresar</a>
+</div>

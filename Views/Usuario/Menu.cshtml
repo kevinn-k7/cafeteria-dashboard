@@ -1,0 +1,113 @@
+﻿@{
+    ViewBag.Title = "Menú de la Cafetería";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container mt-5">
+    <h2 class="text-center text-primary fw-bold mb-4">🍽️ Menú de la Cafetería</h2>
+
+    <div class="row g-4">
+        <!-- 🔹 Producto 1 -->
+        <div class="col-md-4">
+            <div class="card menu-card shadow-sm border-0">
+                <img src="~/Content/Images/cafe.jpg" class="card-img-top" alt="Café Americano">
+                <div class="card-body text-center">
+                    <h5 class="card-title">☕ Café</h5>
+                    <p class="card-text fw-bold text-success">$25.00 MXN</p>
+                </div>
+                <div class="card-overlay">
+                    <h6>Ingredientes:</h6>
+                    <ul>
+                        <li>Café molido</li>
+                        <li>Agua caliente</li>
+                        <li>Azúcar (opcional)</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- 🔹 Producto 2 -->
+        <div class="col-md-4">
+            <div class="card menu-card shadow-sm border-0">
+                <img src="~/Content/Images/tortadejamon.jpg" class="card-img-top" alt="Torta de Jamón">
+                <div class="card-body text-center">
+                    <h5 class="card-title">🥪 Torta de Jamón</h5>
+                    <p class="card-text fw-bold text-success">$35.00 MXN</p>
+                </div>
+                <div class="card-overlay">
+                    <h6>Ingredientes:</h6>
+                    <ul>
+                        <li>Pan telera</li>
+                        <li>Jamón</li>
+                        <li>Queso</li>
+                        <li>Lechuga y jitomate</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- 🔹 Producto 3 -->
+        <div class="col-md-4">
+            <div class="card menu-card shadow-sm border-0">
+                <img src="~/Content/Images/agua.jpg" class="card-img-top" alt="Agua 600ml">
+                <div class="card-body text-center">
+                    <h5 class="card-title">💧 Agua 600ml</h5>
+                    <p class="card-text fw-bold text-success">$12.00 MXN</p>
+                </div>
+                <div class="card-overlay">
+                    <h6>Ingredientes:</h6>
+                    <p>Agua purificada natural</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+&nbsp;
+<div class="d-grid gap-2 d-sm-flex justify-content-sm-center">
+    <a href="/Usuario/Index" class="btn btn-success btn-lg px-4 gap-3">Regresar</a>
+</div>
+
+<style>
+    .menu-card {
+        position: relative;
+        overflow: hidden;
+        border-radius: 15px;
+        cursor: pointer;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+        .menu-card:hover {
+            transform: scale(1.03);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+        }
+
+        .menu-card img {
+            height: 200px;
+            object-fit: cover;
+            border-bottom: 3px solid #f8f9fa;
+        }
+
+    .card-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(33, 37, 41, 0.9);
+        color: #fff;
+        padding: 20px;
+        opacity: 0;
+        transition: opacity 0.3s ease;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+    }
+
+    .menu-card:hover .card-overlay {
+        opacity: 1;
+    }
+</style>
+
+

@@ -1,0 +1,89 @@
+﻿@{
+    ViewBag.Title = "Panel de Administrador";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container mt-5">
+    <div class="text-center mb-5">
+        <h1 class="fw-bold text-primary">Panel de Administración</h1>
+        <p class="lead">Bienvenido al sistema de cafetería universitaria. Selecciona una opción para continuar:</p>
+    </div>
+
+    <div class="row g-4">
+        <!-- Productos -->
+        <div class="col-md-4">
+            <div class="card shadow-sm border-0 h-100 text-center">
+                <div class="card-body">
+                    <div class="mb-3 fs-1 text-success">📦</div>
+                    <h5 class="card-title fw-bold">Gestión de Productos</h5>
+                    <p class="card-text">Agrega, edita o elimina los productos disponibles en la cafetería.</p>
+                    <a href="/Admin/Productos" class="btn btn-success">Ir a Productos</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Ventas -->
+        <div class="col-md-4">
+            <div class="card shadow-sm border-0 h-100 text-center">
+                <div class="card-body">
+                    <div class="mb-3 fs-1 text-primary">💰</div>
+                    <h5 class="card-title fw-bold">Historial de Ventas</h5>
+                    <p class="card-text">Consulta el historial completo de ventas realizadas en la cafetería.</p>
+                    <a href="/Admin/Ventas" class="btn btn-primary">Ir a ventas</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Recargas -->
+        <div class="col-md-4">
+            <div class="card shadow-sm border-0 h-100 text-center">
+                <div class="card-body">
+                    <div class="mb-3 fs-1 text-warning">💳</div>
+                    <h5 class="card-title fw-bold">Historial de Recargas</h5>
+                    <p class="card-text">Revisa las recargas realizadas por los estudiantes en el sistema.</p>
+                    <a href="/Admin/Recargas" class="btn btn-warning text-white">Ir a recargas</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-4 mt-3">
+        <!-- Reportes -->
+        <div class="col-md-4 mx-auto">
+            <div class="card shadow-sm border-0 h-100 text-center">
+                <div class="card-body">
+                    <div class="mb-3 fs-1 text-danger">📊</div>
+                    <h5 class="card-title fw-bold">Reportes</h5>
+                    <p class="card-text">Genera reportes de ventas, recargas y movimientos del sistema.</p>
+                    <a href="/Admin/Reportes" class="btn btn-warning text-white">Ir a reportes</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Usuarios (por implementar) -->
+        <!-- <div class="col-md-4">
+        <div class="card shadow-sm border-0 h-100 text-center">
+            <div class="card-body">
+                <div class="mb-3 fs-1 text-info">👥</div>
+                <h5 class="card-title fw-bold">Gestión de Usuarios</h5>
+                <p class="card-text">Administra las cuentas de los usuarios y sus permisos.</p>
+                <button class="btn btn-info text-white" disabled>Próximamente</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Configuración -->
+        <!-- <div class="col-md-4">
+            <div class="card shadow-sm border-0 h-100 text-center">
+                <div class="card-body">
+                    <div class="mb-3 fs-1 text-secondary">⚙️</div>
+                    <h5 class="card-title fw-bold">Configuración</h5>
+                    <p class="card-text">Personaliza opciones del sistema, como precios base o menús.</p>
+                    <button class="btn btn-secondary" disabled>Próximamente</button>
+                </div>
+            </div>
+        </div>
+    </div>-->
+    </div>
+
+

@@ -1,0 +1,20 @@
+﻿@model DasboardCafeteria.Models.ProductoModel
+@{
+    ViewBag.Title = "Eliminar Producto";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container mt-5 text-center">
+    <div class="card shadow-sm border-0">
+        <div class="card-body">
+            <h3 class="text-danger mb-4"> Eliminar Producto</h3>
+            <p>¿Estás seguro de que deseas eliminar el producto <strong>@Model.Nombre</strong>?</p>
+
+            <form method="post" action="/Admin/Eliminar/@Model.ProductoID">
+                <button type="submit" class="btn btn-danger">Sí, eliminar</button>
+                <a href="/Admin/Productos" class="btn btn-secondary">Cancelar</a>
+            </form>
+        </div>
+    </div>
+</div>
+
